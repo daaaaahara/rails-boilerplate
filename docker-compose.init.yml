@@ -1,0 +1,13 @@
+services:
+  web:
+    build: .
+    # Runs the rails new command to generate a new application in the current directory.
+    command: >
+      bash -c "
+        gem install rails &&
+        rails new temp_app --force --api &&
+        mv temp_app/* temp_app/.[^.]* . &&
+        rmdir temp_app"
+    volumes:
+      # Mounts the application code into the container to generate the files on the host.
+      - .:/rails 
